@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AmazonTshirtSuite">
+    <test name="AmazonTshirtCartVerification">
+        <classes>
+            <class name="com.qa.tests.AmazonTshirtTest"/>
+        </classes>
+    </test>
+</suite>
