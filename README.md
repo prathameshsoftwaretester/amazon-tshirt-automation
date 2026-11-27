@@ -3,20 +3,20 @@
 A Selenium WebDriver automation script that searches Amazon.in for a t-shirt,
 picks a product, selects the **largest available size**, adds it to the cart,
 and then **compares what was captured on the product page against what
-actually shows up in the cart** — to verify the title, size, colour, quantity,
+actually shows up in the cart** to verify the title, size, colour, quantity,
 and price all carried through correctly.
 
 ## What it does
 
 1. Opens [amazon.in](https://www.amazon.in) and searches for `tshirt`.
 2. Clicks the 5th search result (handles sponsored tiles and new tabs opening).
-3. Finds all available sizes and selects the **largest one automatically** —
+3. Finds all available sizes and selects the **largest one automatically** 
    no hardcoded size list. It reads each size option's `aria-posinset`
    attribute (its position in the list) and picks whichever has the highest
    value.
 4. Waits for the page to finish updating for the new size before continuing
    (some products silently rebuild their whole buy-box — price, quantity,
-   Add to Cart button — after a size change, and clicking too early can add
+   Add to Cart button after a size change, and clicking too early can add
    the wrong size).
 5. Captures the product's **title**, **colour**, **size**, and **price**.
 6. Sets quantity to **2** and clicks **Add to Cart** (done as a single
@@ -91,6 +91,3 @@ Price match: true
   layouts vary — the code is written to use generic, attribute-based
   locators (e.g. `aria-posinset` for size ranking) rather than hardcoded
   values, so it keeps working across different products.
-- `Title match` checks that the cart title **starts with** the captured
-  product title rather than an exact match, since Amazon sometimes appends
-  the colour name to the title shown in the cart.
